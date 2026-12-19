@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paste · rapaste</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""> rapaste <small data-t="tagline">Rattle pastebin &amp; URL shortener</small></a>
+    <nav class="links"><a href="/" data-t="newPaste">New paste</a><a href="/about" data-t="about">About</a><a id="hl" href="?hl=zh">中文</a></nav>
+  </header>
+  <div id="main"></div>
+  <footer>rapaste · Built with <a href="https://github.com/anthropics/rattle">Rattle</a> · <a href="https://github.com/nwnuyhs/rapaste">Source</a></footer>
+</div>
+<script>
+(async function () {
+  const { t, copy, fmtTime } = window.RP;
+  const main = document.getElementById('main');
+  const id = location.pathname.split('/').pop();
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids); return e; };
+
+  let r;
+  try { r = await fetch('/raw/' + encodeURIComponent(id), { cache: 'no-store' }); } catch (_) { r = null; }
+  if (!r || !r.ok) {
+    main.append(el('div', { className: 'notice', textContent: t('notFound') }));
+    return;
+  }
+  const body = await r.text();
+  const lang = r.headers.get('X-Paste-Lang') || '';
+  const burn = r.headers.get('X-Paste-Burn') === '1';
+  const createdAt = r.headers.get('X-Paste-Created');
+  const expires = r.headers.get('X-Paste-Expires');
+  document.title = (lang ? lang + ' · ' : '') + id + ' · rapaste';
+
+  if (burn) main.append(el('div', { className: 'notice', textContent: t('burned') }));
+
+  const lines = body.replace(/\n$/, '').split('\n');
+  const meta = el('div', { className: 'meta' },
+    el('strong', { textContent: id }),
+    el('span', { textContent: (lang || t('plain')) }),
+    el('span', { textContent: lines.length + ' ' + t('lines') }),
+    el('span', { textContent: t('created') + ' ' + fmtTime(createdAt) }),
+    el('span', { textContent: t('expiresAt') + ': ' + fmtTime(expires) }),
+    el('span', { className: 'spacer' }));
+
+  const code = el('div', { className: 'code' });
+  const btnCopy = el('button', { className: 'ghost', textContent: t('copyAll'), onclick: () => copy(body) });
+  const btnWrap = el('button', { className: 'ghost', textContent: t('wrap'), onclick: () => code.classList.toggle('wrap-lines') });
+  meta.append(btnCopy, btnWrap);
+  if (!burn) meta.append(el('a', { className: 'ghost', textContent: t('viewRaw'), href: '/raw/' + id, style: 'text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:7px;color:var(--ink)' }));
+
+  let keys = {};
+  try { keys = JSON.parse(localStorage.getItem('rapaste-keys') || '{}'); } catch (_) {}
+  const key = keys['paste:' + id];
+  if (key && !burn) {
+    meta.append(el('button', { className: 'ghost', textContent: t('deleteBtn'), onclick: async () => {
+      if (!confirm(t('confirmDel'))) return;
+      const d = await fetch('/api/paste/' + id + '?key=' + encodeURIComponent(key), { method: 'DELETE' });
+      if (d.ok) { delete keys['paste:' + id]; localStorage.setItem('rapaste-keys', JSON.stringify(keys)); main.innerHTML = ''; main.append(el('div', { className: 'notice', textContent: t('deleted') })); }
+    } }));
+  }
+
+  const table = el('table');
+  const tbody = el('tbody');
+  lines.forEach((line, i) => {
+    const tr = el('tr', { id: 'L' + (i + 1) },
+      el('td', { className: 'n', textContent: String(i + 1) }),
+      el('td', { className: 'l', textContent: line || ' ' }));
+    tbody.append(tr);
+  });
+  table.append(tbody);
+  code.append(table);
+  main.append(meta, code);
+})();
+</script>
+</body>
+</html>

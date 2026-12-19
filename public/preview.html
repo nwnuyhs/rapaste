@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Link preview · rapaste</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""> rapaste <small data-t="tagline">Rattle pastebin &amp; URL shortener</small></a>
+    <nav class="links"><a href="/#link" data-t="tabLink">Short link</a><a href="/about" data-t="about">About</a><a id="hl" href="?hl=zh">中文</a></nav>
+  </header>
+  <h1 data-t="previewTitle">Where does this short link go?</h1>
+  <div id="main"></div>
+  <footer>rapaste · Built with <a href="https://github.com/anthropics/rattle">Rattle</a> · <a href="https://github.com/nwnuyhs/rapaste">Source</a></footer>
+</div>
+<script>
+(async function () {
+  const { t, fmtTime } = window.RP;
+  const main = document.getElementById('main');
+  const id = decodeURIComponent(location.pathname.slice(1)).replace(/\+$/, '');
+  const r = await fetch('/api/link/' + encodeURIComponent(id), { cache: 'no-store' });
+  if (!r.ok) { main.textContent = t('notFound'); return; }
+  const data = await r.json();
+  const box = document.createElement('div'); box.className = 'big-link'; box.textContent = data.url;
+  const p = document.createElement('p'); p.className = 'lede';
+  p.textContent = location.origin + '/' + id + ' → · ' + t('created') + ' ' + fmtTime(data.created) + ' · ' + t('expiresAt') + ': ' + fmtTime(data.expires);
+  const note = document.createElement('div'); note.className = 'notice'; note.textContent = t('previewNote');
+  const go = document.createElement('a'); go.className = 'primary'; go.href = data.url; go.rel = 'noopener noreferrer nofollow';
+  go.textContent = t('previewGo');
+  go.style.cssText = 'display:inline-block;text-decoration:none;background:var(--accent);color:#fff;padding:10px 20px;border-radius:8px;font-weight:600';
+  main.append(p, box, note, go);
+})();
+</script>
+</body>
+</html>

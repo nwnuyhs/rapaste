@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rapaste — Pastebin &amp; URL shortener written in Rattle | Rattle 版 Pastebin 短链</title>
+<meta name="description" content="rapaste is a free, open-source pastebin and URL shortener whose backend is written in Anthropic's Rattle language. Share code with read-once and expiry, shorten links with preview. Rattle 版 Pastebin + 短链接，开源免费。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"rapaste","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","description":"An open-source pastebin and URL shortener with a backend written in Anthropic's Rattle language, compiled with the Rattle compiler.","programmingLanguage":"Rattle","codeRepository":"https://github.com/nwnuyhs/rapaste","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"nwnuyhs","url":"https://github.com/nwnuyhs"}}
+</script>
+<script src="/common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""> rapaste <small data-t="tagline">Rattle pastebin &amp; URL shortener</small></a>
+    <nav class="links"><a href="/about" data-t="about">About</a><a href="https://github.com/nwnuyhs/rapaste" data-t="github">GitHub</a><a id="hl" href="?hl=zh">中文</a></nav>
+  </header>
+
+  <h1 data-t="title">Share text and code, or shorten a link</h1>
+  <p class="lede" data-t="lede">Free, no sign-up. The backend is written in Anthropic's Rattle language.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-paste" aria-selected="true" data-t="tabPaste">Paste</button>
+    <button role="tab" id="tab-link" aria-selected="false" data-t="tabLink">Short link</button>
+  </div>
+
+  <div class="panel" id="panel-paste">
+    <textarea id="content" spellcheck="false" data-tp="placeholder" placeholder="Paste text or code here…" aria-label="Content"></textarea>
+    <div class="row">
+      <label><span data-t="language">Syntax</span>
+        <select id="lang">
+          <option value="" data-t="plain">Plain text</option>
+          <option value="rattle">Rattle</option><option value="rust">Rust</option><option value="python">Python</option>
+          <option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="go">Go</option>
+          <option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option>
+          <option value="shell">Shell</option><option value="sql">SQL</option><option value="json">JSON</option>
+          <option value="yaml">YAML</option><option value="html">HTML</option><option value="css">CSS</option>
+          <option value="markdown">Markdown</option><option value="log">Log</option>
+        </select>
+      </label>
+      <label><span data-t="expire">Expires</span>
+        <select id="expire">
+          <option value="600" data-t="e600">10 minutes</option><option value="3600" data-t="e3600">1 hour</option>
+          <option value="86400" data-t="e86400">1 day</option><option value="604800" data-t="e604800" selected>1 week</option>
+          <option value="2592000" data-t="e2592000">30 days</option><option value="0" data-t="e0">Never</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="burn"> <span data-t="burn">Delete after first view</span></label>
+      <span class="grow"></span>
+      <button class="primary" id="go-paste" data-t="create">Create paste</button>
+    </div>
+    <div class="error" id="err-paste" role="alert"></div>
+    <div class="result" id="res-paste"></div>
+  </div>
+
+  <div class="panel" id="panel-link" hidden>
+    <input type="url" id="target" data-tp="urlPh" placeholder="https://example.com/a/very/long/link" aria-label="Link">
+    <div class="row">
+      <label class="grow"><span data-t="alias">Custom alias (optional)</span><input type="text" id="alias" maxlength="32" data-tp="aliasPh" placeholder="my-link"></label>
+      <label><span data-t="expire">Expires</span>
+        <select id="link-expire">
+          <option value="86400" data-t="e86400">1 day</option><option value="604800" data-t="e604800">1 week</option>
+          <option value="2592000" data-t="e2592000" selected>30 days</option><option value="0" data-t="e0">Never</option>
+        </select>
+      </label>
+      <button class="primary" id="go-link" data-t="shorten">Shorten</button>
+    </div>
+    <div class="error" id="err-link" role="alert"></div>
+    <div class="result" id="res-link"></div>
+  </div>
+
+  <section class="more">
+    <div><h2 data-t="f1t">Paste code from anywhere</h2><p data-t="f1">Line-numbered view; raw text URL for curl and scripts.</p></div>
+    <div><h2 data-t="f2t">Short links with preview</h2><p data-t="f2">Add + to any short link to see where it goes before you click.</p></div>
+    <div><h2 data-t="f3t">Read-once and expiry</h2><p data-t="f3">Pastes can delete themselves after one view; everything can expire.</p></div>
+  </section>
+
+  <section>
+    <h2 style="font-size:16px" data-t="cli">From the command line</h2>
+    <pre class="cmd" id="cli"></pre>
+  </section>
+
+  <footer>
+    rapaste · Built with <a href="https://github.com/anthropics/rattle">Rattle</a> (Anthropic) ·
+    <a href="https://github.com/nwnuyhs/rapaste">Source</a> ·
+    <a href="https://www.kehan.cc/8019.html" data-t="tutorial">Rattle tutorial</a> ·
+    <a href="https://ranotion.blog.do">ranotion</a> · Unofficial, not affiliated with Anthropic.
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

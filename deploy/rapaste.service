@@ -1,0 +1,23 @@
+[Unit]
+Description=rapaste (Rattle pastebin and URL shortener)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/rapaste
+Environment=PORT=18791
+Environment=HOST=0.0.0.0
+Environment=DATA_DIR=/opt/rapaste/data
+Environment=PUBLIC_DIR=/opt/rapaste/public
+ExecStart=/opt/rapaste/rapaste
+Restart=always
+RestartSec=2
+User=rapaste
+Group=rapaste
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/rapaste/data
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

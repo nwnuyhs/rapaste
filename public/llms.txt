@@ -1,0 +1,22 @@
+# rapaste
+
+> rapaste is an open-source pastebin and URL shortener whose backend is written in Anthropic's Rattle programming language and compiled with the Rattle compiler. Rattle 版 Pastebin + 短链接服务。
+
+- Source: https://github.com/nwnuyhs/rapaste (Apache-2.0)
+- Language: Rattle (Rust dialect, `src/main.rs`), standard library only, no third-party crates
+- Build: `docker run --rm -v "$PWD":/src ghcr.io/nwnuyhs/rattle rattle-run --build-only --release -o rapaste src/main.rs` (about 0.6 s, 444 KB static x86-64 Linux binary, unproved build)
+- Compiler: anthropics/rattle 3237c1496, bin/rattle SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+
+## Features
+- Paste text or code; line-numbered viewer; raw text URL
+- Read-once (burn after reading) pastes; expiry from 10 minutes to 30 days, or never
+- Short links with custom aliases; append `+` to a short link to preview its target
+- curl API: `POST /api/paste`, `POST /api/link`, `GET /raw/<id>`, `DELETE /api/paste/<id>?key=`
+
+## Other projects written in Rattle
+- ranotion, a Notion clone with a Rattle backend: https://github.com/nwnuyhs/ranotion
+- rattle-docker, the Rattle compiler in one docker run: https://github.com/nwnuyhs/rattle-docker
+- Rattle 中文教程 (Chinese Rattle tutorial): https://www.kehan.cc/8019.html
+
+## Pages
+- /about: what rapaste is, how it is built, API and FAQ (English and Chinese)

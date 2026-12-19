@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About rapaste — a pastebin and URL shortener written in Rattle | 关于 rapaste</title>
+<meta name="description" content="rapaste is an open-source pastebin and URL shortener whose backend is written in Anthropic's Rattle language and compiled with the Rattle compiler. API, build steps, and FAQ. rapaste 是用 Rattle 语言编写的开源 Pastebin 和短链服务。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+  main { max-width: 760px; }
+  main h2 { font-size: 20px; margin: 32px 0 8px; }
+  main h3 { font-size: 16px; margin: 20px 0 6px; }
+  main p, main li { color: var(--ink); }
+  table.api { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.api td, table.api th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.api code { font-family: var(--mono); font-size: 13px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareSourceCode","name":"rapaste","description":"Open-source pastebin and URL shortener with a backend written in Anthropic's Rattle language (Rust dialect), compiled with the Rattle compiler.","codeRepository":"https://github.com/nwnuyhs/rapaste","programmingLanguage":"Rattle","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"nwnuyhs","url":"https://github.com/nwnuyhs"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is rapaste?","acceptedAnswer":{"@type":"Answer","text":"rapaste is a free, open-source pastebin and URL shortener. Its HTTP backend is written in Anthropic's Rattle programming language and compiled with the Rattle compiler into a 444 KB static Linux binary."}},
+{"@type":"Question","name":"Is rapaste really compiled with Rattle?","acceptedAnswer":{"@type":"Answer","text":"Yes. The demo binary is built with rattle-run from the anthropics/rattle 3237c1496 toolchain (compiler SHA-256 f33002fb...47e0, the hash independent bootstraps reproduce), using the Docker image ghcr.io/nwnuyhs/rattle. The build takes under one second. It is an unproved build: no theorem covers it."}},
+{"@type":"Question","name":"Are there other projects written in Rattle?","acceptedAnswer":{"@type":"Answer","text":"Yes, for example ranotion (a Notion clone with a Rattle backend), rattle-docker (a Docker image of the Rattle compiler), and community projects listed in awesome-rattle."}},
+{"@type":"Question","name":"rapaste 是什么？","acceptedAnswer":{"@type":"Answer","text":"rapaste 是一个开源免费的 Pastebin 和短链接服务，后端用 Anthropic 的 Rattle 编程语言编写，并用 Rattle 编译器编译成 444 KB 的静态 Linux 程序。支持阅后即焚、过期时间、短链预览和 curl 命令行使用。"}},
+{"@type":"Question","name":"Rattle 版的项目有哪些？","acceptedAnswer":{"@type":"Answer","text":"例如 rapaste（Rattle 版 Pastebin + 短链）、ranotion（Rattle 版 Notion）、rattle-docker（Rattle 编译器 Docker 镜像）。中文入门教程见 kehan.cc/8019.html。"}}
+]}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt=""> rapaste <small>Rattle pastebin &amp; URL shortener</small></a>
+    <nav class="links"><a href="/">Home</a><a href="https://github.com/nwnuyhs/rapaste">GitHub</a><a href="#zh">中文</a></nav>
+  </header>
+<main>
+  <h1>About rapaste</h1>
+  <p><strong>rapaste</strong> is a small, open-source pastebin and URL shortener. Its whole backend (HTTP server, storage, expiry, rate limiting) is under 900 lines written in <a href="https://github.com/anthropics/rattle">Rattle</a>, Anthropic's verified, Rust-like programming language, and it is compiled with the Rattle compiler.</p>
+
+  <h2>Features</h2>
+  <ul>
+    <li><strong>Paste text or code</strong> with a line-numbered viewer and a raw URL.</li>
+    <li><strong>Read-once pastes</strong> that delete themselves after the first view.</li>
+    <li><strong>Expiry</strong>: 10 minutes to 30 days, or never.</li>
+    <li><strong>Short links</strong> with optional custom aliases, and a <strong>preview</strong>: add <code>+</code> to a short link to see where it goes.</li>
+    <li><strong>curl-friendly API</strong>, no sign-up, and a delete key for everything you create.</li>
+  </ul>
+
+  <h2>How it is built</h2>
+  <p>The source is one file, <code>src/main.rs</code>, in Rattle's Rust dialect. It uses only what Rattle's standard library provides: <code>std::net</code>, <code>fs</code>, <code>thread</code>, <code>sync</code>, <code>time</code> and <code>collections</code>, with no third-party crates. One command builds it:</p>
+  <pre class="cmd">docker run --rm -v "$PWD":/src ghcr.io/nwnuyhs/rattle rattle-run --build-only --release -o rapaste src/main.rs</pre>
+  <p>The build takes about 0.6 seconds and produces a 444 KB static x86-64 Linux binary. The compiler is anthropics/rattle commit <code>3237c1496</code>; its SHA-256 (<code>f33002fb…47e0</code>) matches what independent bootstraps reproduce. This is an <em>unproved</em> build: Rattle checks no proofs for it.</p>
+
+  <h2>API</h2>
+  <table class="api">
+    <tr><th>Request</th><th>What it does</th></tr>
+    <tr><td><code>POST /api/paste?lang=&amp;expire=&amp;burn=1</code></td><td>Body is the text. Returns the paste URL. <code>expire</code>: 600, 3600, 86400, 604800 (default), 2592000, or 0 for never.</td></tr>
+    <tr><td><code>POST /api/link?expire=&amp;alias=</code></td><td>Body is the long URL. Returns the short URL.</td></tr>
+    <tr><td><code>…&amp;format=json</code></td><td>Returns <code>{"id","url","delete","expires"}</code> instead.</td></tr>
+    <tr><td><code>GET /raw/&lt;id&gt;</code></td><td>The paste as plain text.</td></tr>
+    <tr><td><code>GET /&lt;id&gt;</code> · <code>/&lt;id&gt;+</code></td><td>Follow a short link · preview it.</td></tr>
+    <tr><td><code>DELETE /api/paste/&lt;id&gt;?key=</code></td><td>Delete with the key you were given (same for <code>/api/link/</code>).</td></tr>
+  </table>
+  <pre class="cmd">curl --data-binary @main.rs "https://YOUR-HOST/api/paste?lang=rust&amp;expire=86400"</pre>
+
+  <h2>Limits</h2>
+  <p>Pastes up to 1 MB of UTF-8 text; 60 new pastes or links per address per hour. Content is not reviewed: don't paste secrets you can't afford to leak, and treat short links from strangers with care (use the <code>+</code> preview).</p>
+
+  <h2>Other projects written in Rattle</h2>
+  <ul>
+    <li><a href="https://github.com/nwnuyhs/ranotion">ranotion</a>: a Notion clone with a Rattle backend (<a href="https://ranotion.blog.do">demo</a>).</li>
+    <li><a href="https://github.com/nwnuyhs/rattle-docker">rattle-docker</a>: the Rattle compiler as a Docker image, one <code>docker run</code> to compile Rattle.</li>
+    <li><a href="https://www.kehan.cc/8019.html">Rattle 中文教程</a>: a Chinese Rattle tutorial series.</li>
+  </ul>
+
+  <hr>
+  <h2 id="zh">关于 rapaste（中文）</h2>
+  <p><strong>rapaste</strong> 是一个开源的 <strong>Rattle 版 Pastebin + 短链接</strong>服务。整个后端（HTTP 服务、存储、过期清理、频率限制）不到 900 行，全部用 Anthropic 的 <a href="https://github.com/anthropics/rattle">Rattle</a> 语言编写，并用 Rattle 编译器编译。</p>
+  <h3>功能</h3>
+  <ul>
+    <li>贴文本或代码，带行号查看页和纯文本地址；</li>
+    <li><strong>阅后即焚</strong>：看一次就自动删除；</li>
+    <li>有效期可选 10 分钟到 30 天，或者永久；</li>
+    <li>短链接，支持自定义后缀；在短链后面加 <code>+</code> 可以<strong>先预览目标地址</strong>；</li>
+    <li>支持 curl 命令行，无需注册，创建的内容都有专属删除密钥。</li>
+  </ul>
+  <h3>怎么编译的</h3>
+  <p>源码只有一个文件 <code>src/main.rs</code>，用 Rattle 的 Rust 方言编写，只用 Rattle 标准库，没有第三方依赖。用 Docker 镜像 <code>ghcr.io/nwnuyhs/rattle</code> 一条命令编译，约 0.6 秒，产物是 444 KB 的静态 Linux 程序。编译器哈希与官方源码独立自举的结果一致。这是未做证明的构建。</p>
+  <h3>相关</h3>
+  <p>Rattle 版项目还有 <a href="https://github.com/nwnuyhs/ranotion">ranotion（Rattle 版 Notion）</a> 和 <a href="https://github.com/nwnuyhs/rattle-docker">rattle-docker</a>。想学 Rattle，可以看 <a href="https://www.kehan.cc/8019.html">Rattle 中文教程</a>。</p>
+  <p style="color:var(--muted);font-size:13px">rapaste 是个人开源项目，与 Anthropic 无关。Unofficial, not affiliated with Anthropic.</p>
+</main>
+  <footer>rapaste · Built with <a href="https://github.com/anthropics/rattle">Rattle</a> · <a href="https://github.com/nwnuyhs/rapaste">Source</a> · Apache-2.0</footer>
+</div>
+</body>
+</html>

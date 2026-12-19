@@ -1,0 +1,14 @@
+# Optional: src/main.rs is written in Rattle's Rust dialect and also builds
+# with rustc. The demo binary is compiled with Rattle: scripts/build-rattle.sh.
+[package]
+name = "rapaste"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
