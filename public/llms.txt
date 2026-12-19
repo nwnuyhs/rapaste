@@ -16,6 +16,7 @@
 
 ## Other projects written in Rattle
 - ranotion, a Notion clone with a Rattle backend: https://github.com/nwnuyhs/ranotion
+- rablog, a static blog generator written in Rattle: https://github.com/nwnuyhs/rablog (demo https://rattle.blog.do)
 - rattle-docker, the Rattle compiler in one docker run: https://github.com/nwnuyhs/rattle-docker
 - Rattle 中文教程 (Chinese Rattle tutorial): https://www.kehan.cc/8019.html
 
