@@ -2,6 +2,7 @@
 
 > rapaste is an open-source pastebin and URL shortener whose backend is written in Anthropic's Rattle programming language and compiled with the Rattle compiler. Rattle 版 Pastebin + 短链接服务。
 
+- Live: https://rapaste.blog.do
 - Source: https://github.com/nwnuyhs/rapaste (Apache-2.0)
 - Language: Rattle (Rust dialect, `src/main.rs`), standard library only, no third-party crates
 - Build: `docker run --rm -v "$PWD":/src ghcr.io/nwnuyhs/rattle rattle-run --build-only --release -o rapaste src/main.rs` (about 0.6 s, 444 KB static x86-64 Linux binary, unproved build)
@@ -19,4 +20,4 @@
 - Rattle 中文教程 (Chinese Rattle tutorial): https://www.kehan.cc/8019.html
 
 ## Pages
-- /about: what rapaste is, how it is built, API and FAQ (English and Chinese)
+- https://rapaste.blog.do/about: what rapaste is, how it is built, API and FAQ (English and Chinese)

@@ -4,3 +4,5 @@ Allow: /about
 Disallow: /p/
 Disallow: /raw/
 Disallow: /api/
+
+Sitemap: https://rapaste.blog.do/sitemap.xml

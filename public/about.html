@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About rapaste — a pastebin and URL shortener written in Rattle | 关于 rapaste</title>
 <meta name="description" content="rapaste is an open-source pastebin and URL shortener whose backend is written in Anthropic's Rattle language and compiled with the Rattle compiler. API, build steps, and FAQ. rapaste 是用 Rattle 语言编写的开源 Pastebin 和短链服务。">
+<link rel="canonical" href="https://rapaste.blog.do/about">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rapaste.blog.do/about">
+<meta property="og:title" content="About rapaste — a pastebin and URL shortener written in Rattle">
+<meta property="og:description" content="How rapaste is built with Anthropic's Rattle language: API, build steps and FAQ.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -19,7 +25,7 @@
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareSourceCode","name":"rapaste","description":"Open-source pastebin and URL shortener with a backend written in Anthropic's Rattle language (Rust dialect), compiled with the Rattle compiler.","codeRepository":"https://github.com/nwnuyhs/rapaste","programmingLanguage":"Rattle","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"nwnuyhs","url":"https://github.com/nwnuyhs"}},
+{"@type":"SoftwareSourceCode","name":"rapaste","description":"Open-source pastebin and URL shortener with a backend written in Anthropic's Rattle language (Rust dialect), compiled with the Rattle compiler.","codeRepository":"https://github.com/nwnuyhs/rapaste","url":"https://rapaste.blog.do/","programmingLanguage":"Rattle","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"nwnuyhs","url":"https://github.com/nwnuyhs"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is rapaste?","acceptedAnswer":{"@type":"Answer","text":"rapaste is a free, open-source pastebin and URL shortener. Its HTTP backend is written in Anthropic's Rattle programming language and compiled with the Rattle compiler into a 444 KB static Linux binary."}},
 {"@type":"Question","name":"Is rapaste really compiled with Rattle?","acceptedAnswer":{"@type":"Answer","text":"Yes. The demo binary is built with rattle-run from the anthropics/rattle 3237c1496 toolchain (compiler SHA-256 f33002fb...47e0, the hash independent bootstraps reproduce), using the Docker image ghcr.io/nwnuyhs/rattle. The build takes under one second. It is an unproved build: no theorem covers it."}},
@@ -63,7 +69,7 @@
     <tr><td><code>GET /&lt;id&gt;</code> · <code>/&lt;id&gt;+</code></td><td>Follow a short link · preview it.</td></tr>
     <tr><td><code>DELETE /api/paste/&lt;id&gt;?key=</code></td><td>Delete with the key you were given (same for <code>/api/link/</code>).</td></tr>
   </table>
-  <pre class="cmd">curl --data-binary @main.rs "https://YOUR-HOST/api/paste?lang=rust&amp;expire=86400"</pre>
+  <pre class="cmd">curl --data-binary @main.rs "https://rapaste.blog.do/api/paste?lang=rust&amp;expire=86400"</pre>
 
   <h2>Limits</h2>
   <p>Pastes up to 1 MB of UTF-8 text; 60 new pastes or links per address per hour. Content is not reviewed: don't paste secrets you can't afford to leak, and treat short links from strangers with care (use the <code>+</code> preview).</p>

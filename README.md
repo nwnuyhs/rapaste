@@ -4,7 +4,7 @@
 
 rapaste is a small, open-source **pastebin + URL shortener** whose backend is written in [Rattle](https://github.com/anthropics/rattle), Anthropic's verified, Rust-like programming language, and **compiled with the Rattle compiler**.
 
-**Demo:** http://23.95.248.26:18791
+**Demo:** https://rapaste.blog.do
 
 - Paste text or code: line-numbered viewer, raw URL, Chinese/English UI
 - **Read-once** pastes that delete themselves after the first view
@@ -17,13 +17,13 @@ rapaste is a small, open-source **pastebin + URL shortener** whose backend is wr
 
 ```sh
 # paste a file (prints the URL)
-curl --data-binary @main.rs "http://23.95.248.26:18791/api/paste?lang=rust"
+curl --data-binary @main.rs "https://rapaste.blog.do/api/paste?lang=rust"
 
 # read it back
-curl http://23.95.248.26:18791/raw/<id>
+curl https://rapaste.blog.do/raw/<id>
 
 # shorten a link
-curl --data "https://github.com/anthropics/rattle" http://23.95.248.26:18791/api/link
+curl --data "https://github.com/anthropics/rattle" https://rapaste.blog.do/api/link
 ```
 
 | Request | What it does |

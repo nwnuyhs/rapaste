@@ -8,6 +8,8 @@ Environment=PORT=18791
 Environment=HOST=0.0.0.0
 Environment=DATA_DIR=/opt/rapaste/data
 Environment=PUBLIC_DIR=/opt/rapaste/public
+# Used in the URLs rapaste returns; leave unset to use the Host header.
+Environment=BASE_URL=https://rapaste.blog.do
 ExecStart=/opt/rapaste/rapaste
 Restart=always
 RestartSec=2

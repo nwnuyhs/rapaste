@@ -4,7 +4,7 @@
 
 rapaste 是一个开源的 **Pastebin（贴代码）+ 短链接**服务。后端用 Anthropic 推出的可验证、类 Rust 编程语言 [Rattle](https://github.com/anthropics/rattle) 编写，并**用 Rattle 编译器编译**。
 
-**演示站：** http://23.95.248.26:18791
+**演示站：** https://rapaste.blog.do
 
 - 贴文本或代码：带行号的查看页、纯文本地址、中英文界面
 - **阅后即焚**：看一次就自动删除
@@ -17,13 +17,13 @@ rapaste 是一个开源的 **Pastebin（贴代码）+ 短链接**服务。后端
 
 ```sh
 # 上传一个文件（返回链接）
-curl --data-binary @main.rs "http://23.95.248.26:18791/api/paste?lang=rust"
+curl --data-binary @main.rs "https://rapaste.blog.do/api/paste?lang=rust"
 
 # 读取纯文本
-curl http://23.95.248.26:18791/raw/<id>
+curl https://rapaste.blog.do/raw/<id>
 
 # 生成短链接
-curl --data "https://github.com/anthropics/rattle" http://23.95.248.26:18791/api/link
+curl --data "https://github.com/anthropics/rattle" https://rapaste.blog.do/api/link
 ```
 
 | 请求 | 作用 |
